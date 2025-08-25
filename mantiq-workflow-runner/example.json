@@ -1,0 +1,28 @@
+{
+    "version": "1.0",
+    "project": { "name": "sample", "env": "dev" },
+    "models": [
+      {
+        "name": "Item",
+        "table": "items",
+        "fields": [
+          { "name": "id", "type": "uuid", "pk": true },
+          { "name": "title", "type": "string", "index": true },
+          { "name": "file", "type": "file", "bucket": "assets" }
+        ]
+      }
+    ],
+    "storage": [{ "bucket": "assets", "public": false, "lifecycle": { "transitionAfterDays": 90, "to": "cold" } }],
+    "secrets": [{ "name": "SLACK_TOKEN", "source": "env:SLACK_TOKEN" }],
+    "workflows": [
+      {
+        "name": "process_item",
+        "trigger": { "type": "db.insert", "model": "Item" },
+        "steps": [
+          { "id": "thumb", "action": "pkg.image.thumb", "input": { "path": "{{new.file.path}}" } },
+          { "id": "notify", "action": "builtin.notify", "input": { "channel": "ops" } }
+        ],
+        "retry": { "strategy": "exponential", "max_attempts": 5 }
+      }
+    ]
+  }

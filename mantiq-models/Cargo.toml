@@ -1,0 +1,19 @@
+[package]
+name = "mantiq-models"
+version = "0.1.0"
+edition = "2021"
+authors = ["Mantiq Team"]
+description = "Data model definitions for the Mantiq framework - data source agnostic model and field definitions"
+license = "MIT"
+repository = "https://github.com/yourorg/mantiq"
+keywords = ["database", "models", "orm", "data", "schema"]
+categories = ["database"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
